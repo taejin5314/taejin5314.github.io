@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>I measured my agent’s code reviewer before I trusted it</title>
+    <title>I measured my agent’s code reviewer instead of trusting its pass rate</title>
     <meta name="description" content="A small evaluation of the reviewer inside an autonomous coding agent: 26 known defects, four reviewers, a rule written down first, and what the noise taught me." />
     <link rel="stylesheet" href="../page.css" />
   </head>
@@ -17,7 +17,7 @@
       </nav>
 
       <article>
-        <h1>I measured my agent’s code reviewer before I trusted it</h1>
+        <h1>I measured my agent’s code reviewer instead of trusting its pass rate</h1>
         <p class="lede">
           In an agent that merges its own work, the reviewer decides what lands. I wanted to know how good mine was, and whether a different
           method would be better, before changing anything.
@@ -62,7 +62,7 @@
               <tr><td>The loop as it was, up to three rounds</td><td class="n">11 of 26</td><td class="n"></td></tr>
               <tr><td>First round + Claude again, run a</td><td class="n">13 of 26</td><td class="n">+8 points</td></tr>
               <tr><td>First round + Claude again, run b</td><td class="n">18 of 26</td><td class="n">+27 points</td></tr>
-              <tr class="pick"><td>First round + a second reviewer (Codex)</td><td class="n">15 of 26</td><td class="n">+16 points</td></tr>
+              <tr class="pick"><td>First round + a second reviewer (Codex)</td><td class="n">15 of 26</td><td class="n">+15 points</td></tr>
               <tr><td>First round + both</td><td class="n">18 of 26</td><td class="n">+27 points</td></tr>
             </tbody>
           </table>
@@ -71,7 +71,8 @@
         <p>
           A second independent look on the first round passed the rule. I adopted the Codex reviewer for it: it tied on defects found, had
           the fewest false findings of any reviewer (0.08 per run), and runs on a different subscription from the one that limits the loop.
-          It has since reviewed 239 first-round candidates in the live loop.
+          By 10 November it had reviewed 239 first-round candidates in the live loop and raised an issue on 106 of them. How many of those
+          issues were real has not been measured yet.
         </p>
 
         <h2>The row that changed how I measure</h2>
@@ -93,6 +94,10 @@
           <li><strong>Noise is reported.</strong> Every evaluation runs at least twice and prints the spread. A change is adopted only if its gain is larger than the spread of both runs.</li>
           <li><strong>A tool, never a gate.</strong> No part of the agent reads the answer key or the results. A person runs it.</li>
         </ul>
+        <p>
+          The change I had just adopted does not pass the rule about noise: it gained 15 points, and the spread was 19. The second reviewer
+          is still in the loop. It can send a change back once, and it cannot approve one.
+        </p>
 
         <h2>Limits</h2>
         <p>
@@ -107,10 +112,8 @@
           the rule before the run, keep the answer key out of the system’s reach, and report the noise next to the number.
         </p>
         <p class="source">
-          Notes and decision records:
-          <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/research/2026-11-02-review-second-opinion.md">the comparison</a>,
-          <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0210-second-review-on-the-first-round.md">0210, a second review on the first round</a>,
-          <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0212-review-eval-measures-the-reviewers.md">0212, review-eval</a>.
+          The notes of the comparison and decision records 0210, a second review on the first round, and 0212, review-eval, are in the
+          agent’s private repository.
         </p>
       </article>
 

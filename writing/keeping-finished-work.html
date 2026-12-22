@@ -35,13 +35,13 @@
 
         <h2>Where the time went</h2>
         <p>
-          On 9 and 10 October I measured fifteen runs in a row from the agent’s own logs: ten merges in 258 minutes. Then I sorted the
-          minutes by what they were spent on.
+          On the evening of 9 October I measured fifteen runs in a row from the agent’s own logs: ten merges in 258 minutes, 213 of them
+          spent running. Then I sorted the running time by what it was spent on.
         </p>
         <div class="scroll">
           <table>
             <thead>
-              <tr><th>Spent on</th><th class="n">Share of the session</th></tr>
+              <tr><th>Spent on</th><th class="n">Share of the running time</th></tr>
             </thead>
             <tbody>
               <tr class="pick"><td>Redoing work that had already passed review</td><td class="n">32%</td></tr>
@@ -83,6 +83,11 @@
         </dl>
         <p class="source">From the agent’s event log, 10 October to 10 November 2026.</p>
         <p>
+          The session I had measured was a bad one. Over all 131 recorded runs before the change, starting over took 10% of the running
+          time. Over the 1,171 runs after it, starting over took 1%: <code>main</code> moved under a finished change 100 times, and four
+          runs had to begin again.
+        </p>
+        <p>
           Every one of the 96 had an identical patch, which matches what the first four showed: when my work and the agent’s work collide in
           time, they almost never collide in content.
         </p>
@@ -94,14 +99,13 @@
           smaller change: no new agents, no looser rule, one new path through code that already existed.
         </p>
         <p class="source">
-          Decision records: <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0126-loop-speed-without-more-agents.md">0126, speed by wasting less</a> and
-          <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0025-atomic-verified-merge-push.md">0025, the merge rule</a>.
+          Decision records 0126, speed by wasting less, and 0025, the merge rule, are in the agent’s private repository.
         </p>
       </article>
 
       <p class="next">
         <a href="../agent.html?open=decision">Replay a run where this happens</a> ·
-        Next: <a href="measuring-the-reviewer.html">I measured my agent’s code reviewer before I trusted it</a>
+        Next: <a href="measuring-the-reviewer.html">I measured my agent’s code reviewer instead of trusting its pass rate</a>
       </p>
     </main>
   </body>
