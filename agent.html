@@ -1109,8 +1109,8 @@
           <h4>The result</h4>
           <dl class="nums">
             <div><dt>10% to 1%</dt><dd>of running time lost to starting over, in all runs before and after</dd></div>
-            <div><dt>96</dt><dd>finished changes carried forward instead of redone</dd></div>
-            <div><dt>96 of 96</dt><dd>kept their review, because the patch was unchanged</dd></div>
+            <div><dt>96</dt><dd>times a finished change was carried forward instead of redone</dd></div>
+            <div><dt>96 of 96</dt><dd>kept the review, because the patch was unchanged</dd></div>
           </dl>
           <p class="note">From the agent’s event log, 20 September to 10 November 2026. The change merged on 10 October.</p>
 
@@ -2403,7 +2403,7 @@
             hippocampus: 'Recalled a lesson ' + big(STATS.recalled) + ' times and wrote ' + big(STATS.written) + ' new ones.',
             brainstem: big(STATS.merged) + ' recorded merges, ' + Math.round((STATS.firstTry / STATS.merged) * 100) + '% on the first attempt. Median ' + span(STATS.medianMergeSeconds) + ' from start to main.',
             reflex: big(STATS.stops) + ' recorded runs ended by stopping and asking a human.',
-            thalamus: 'Carried ' + STATS.refreshed + ' finished changes forward when main had moved, and rechecked every one.',
+            thalamus: 'Carried finished changes forward ' + STATS.refreshed + ' times when main had moved, and rechecked every time.',
             hypothalamus: STATS.quotaWaits + ' runs paused at a provider limit and picked up later.',
           }
         : {};
