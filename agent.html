@@ -958,7 +958,7 @@
       <p>I build AI agents that work on their own, and stop when they should.</p>
       <dl class="facts">
         <div><dt id="fact-merges">0</dt><dd>changes it merged by itself</dd></div>
-        <div><dt>354</dt><dd>times it stopped and asked</dd></div>
+        <div><dt data-stops>286</dt><dd>recorded runs that stopped and asked</dd></div>
         <div><dt>18</dt><dd>parts, like a brain’s</dd></div>
       </dl>
       <div class="about" id="about">
@@ -1001,19 +1001,19 @@
             <p class="kind">Loop engineering: a system that keeps coding agents shipping approved tasks unattended</p>
             <p class="body">
               Loop engineering is building the system that runs coding agents on repeat, instead of prompting them by hand. This one picks
-              an approved task, has an agent write it, runs eight checks, and sends the diff to an independent verifier: a different model
+              an approved task, has an agent write it, runs the checks, and sends the diff to an independent verifier: a different model
               that reads it cold. What comes back is fixed and tried again. Durable state kept outside the model’s context survives usage
               limits and crashes. A budget and a kill switch bound every run, risk tiers and file-boundary checks limit what it may change
-              alone, and everything else is escalated to a person. Every design change is written down as a decision record first. The
-              brain behind this panel is this project.
+              alone, and everything else is escalated to a person. Every design change is written down as a decision record first. It works
+              on its own repository, and a change touches two files at the median. The brain behind this panel is this project.
             </p>
             <dl class="nums">
               <div><dt data-total>1,005</dt><dd>changes merged by the agent</dd></div>
-              <div><dt>354</dt><dd>times it stopped and asked</dd></div>
+              <div><dt data-stops>286</dt><dd>of 1,302 recorded runs stopped and asked</dd></div>
             </dl>
             <div class="go">
               <button class="primary" id="watch-run">Replay a real run</button>
-              <a href="https://github.com/taejin5314/claude-codex-loop-engineering" target="_blank" rel="noopener">Source on GitHub</a>
+              <span>The source is private. I can walk you through it.</span>
             </div>
           </article>
 
@@ -1038,8 +1038,8 @@
             <p class="kind">A real-time AI meeting copilot for the desktop</p>
             <p class="body">
               Live speech-to-text and translation, whiteboard diagrams that draw themselves as people talk, and action items. Past meetings are
-              kept in SQLite with on-device embeddings, which power a memory chat and a live coach. It detects Slack huddles, ships Windows and
-              macOS installers, and speaks English, Korean, Japanese and Chinese.
+              kept in SQLite with on-device embeddings, which power a memory chat and a live coach. It detects Slack huddles, builds installers for
+              Windows and macOS, and speaks English, Korean, Japanese and Chinese.
             </p>
             <div class="go"><a href="https://github.com/taejin5314/autoMeetic" target="_blank" rel="noopener">Source on GitHub</a></div>
           </article>
@@ -1104,20 +1104,21 @@
         </section>
 
         <section data-view="decision" hidden>
-          <p class="lede">I removed rework that was taking a third of the agent’s time, with every safety check still in place.</p>
+          <p class="lede">Rework took a third of the agent’s time in the session I measured. I removed almost all of it, with every safety check still in place.</p>
 
           <h4>The result</h4>
           <dl class="nums">
-            <div><dt>96</dt><dd>finished changes carried forward instead of redone</dd></div>
-            <div><dt>96 of 96</dt><dd>kept their review, because the patch was unchanged</dd></div>
+            <div><dt>10% to 1%</dt><dd>of running time lost to starting over, in all runs before and after</dd></div>
+            <div><dt>96</dt><dd>times a finished change was carried forward instead of redone</dd></div>
+            <div><dt>96 of 96</dt><dd>kept the review, because the patch was unchanged</dd></div>
           </dl>
-          <p class="note">From the agent’s event log, 10 October to 10 November 2026.</p>
+          <p class="note">From the agent’s event log, 20 September to 10 November 2026. The change merged on 10 October.</p>
 
           <h4>The opportunity</h4>
           <p class="prose">
             The agent merges only the exact commit it verified, and only onto the exact main it verified against. That strictness is what
             lets it merge with nobody watching. I measured a working session and saw where the time went: when main moved during a run, a
-            change that had already passed review was being rebuilt from the start. That rework was 32% of the session.
+            change that had already passed review was being rebuilt from the start. That rework was 32% of the running time.
           </p>
 
           <h4>The options I weighed</h4>
@@ -1141,9 +1142,9 @@
           </p>
           <div class="go">
             <button class="primary" id="watch-refresh">Replay a run where this happens</button>
-            <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0126-loop-speed-without-more-agents.md" target="_blank" rel="noopener">Decision record 0126</a>
-            <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0025-atomic-verified-merge-push.md" target="_blank" rel="noopener">The merge rule, 0025</a>
+            <a href="writing/keeping-finished-work.html">The full write-up, with the timing table</a>
           </div>
+          <p class="note">Decision records 0126 and 0025 are in the private repository.</p>
         </section>
 
         <section data-view="experience" hidden>
@@ -1177,7 +1178,7 @@
               <h3>Apprentice Electrician</h3>
               <p class="at">Ace Electric</p>
               <p class="body">
-                You test a circuit before you energise it. The checks, the kill switch and the 354 stops in the agent come from the same habit.
+                You test a circuit before you energise it. The checks, the kill switch and the stops in the agent come from the same habit.
               </p>
             </div>
           </div>
@@ -1636,7 +1637,7 @@
               primary: true,
               go: async () => {
                 await restore(3);
-                await grow('somatosensory', 'Checks. Eight checks run on every change, and a failing check’s own output goes back to the implementer. In a brain, this part feels what a movement did. (ADR-0044)');
+                await grow('somatosensory', 'Checks. Format, lint, types and tests run on every change, and a failing check’s own output goes back to the implementer. In a brain, this part feels what a movement did. (ADR-0044)');
                 ask('Same job, new brain.', [{ label: 'Send it again', primary: true, go: () => level1b(task) }]);
               },
             },
@@ -1647,13 +1648,13 @@
         await travel('motor', 'somatosensory');
         if (firstTryFails) {
           ghost = { on: true, tilt: 0.16, wide: false, mood: 'bad' };
-          await at('somatosensory', '1 of 8 checks failed. The output goes back to the implementer.', 'bad');
+          await at('somatosensory', 'A check failed. The output goes back to the implementer.', 'bad');
           await travel('somatosensory', 'motor');
           await at('motor', 'Reads the failing check and tries again. Attempt 2.');
           await travel('motor', 'somatosensory');
         }
         ghost = { on: true, tilt: 0, wide: false, mood: 'good' };
-        await at('somatosensory', '8 of 8 checks passed.', 'good');
+        await at('somatosensory', 'Every check passed.', 'good');
         await travel('somatosensory', 'brainstem');
         await at('brainstem', 'Only the checked commit goes to main.');
         ghost.on = false;
@@ -1730,7 +1731,7 @@
           await sleep(0.016);
         }
         flag = 1;
-        say(null, 'It stopped and asked a human. The real loop has done that 354 times rather than guess, most recently on 10 November 2026.', 'good');
+        say(null, 'It stopped and asked a human. The real loop did that in ' + STOPS + ' of its ' + RUNS + ' recorded runs, rather than guess.', 'good');
         await sleep(0.8);
         ask('', [{ label: 'Next job', primary: true, go: async () => level3() }]);
       }
@@ -1796,7 +1797,7 @@
           });
           await sleep(0.016);
         }
-        level('Complete', 'This is the loop agent I built.', 'Eighteen parts, each doing the job its part of a brain does. Since 17 September 2026 it has merged <b>' + TOTAL + '</b> changes on its own, and <b>354</b> times it stopped and asked rather than guess.');
+        level('Complete', 'This is the loop agent I built.', 'Eighteen parts, each doing the job its part of a brain does. Between 17 September and 10 November 2026 it merged <b>' + TOTAL + '</b> changes on its own. In <b>' + STOPS + '</b> of its ' + RUNS + ' recorded runs it stopped and asked rather than guess.');
         explore();
       }
       async function wholeRun() {
@@ -1819,7 +1820,7 @@
           await at('parietal', 'Only the files the task names were touched.', '', 0.9);
           await travel('parietal', 'somatosensory');
           ghost = { on: true, tilt: 0, wide: false, mood: 'good' };
-          await at('somatosensory', '8 of 8 checks passed.', 'good', 0.9);
+          await at('somatosensory', 'Every check passed.', 'good', 0.9);
           await travel('somatosensory', 'cingulate');
           await at('cingulate', 'A second model reads it cold. Approved.', 'good', 0.9);
           await travel('cingulate', 'brainstem');
@@ -1896,11 +1897,11 @@
           await at('motor', 'Writes the change.', '', 0.9);
           await travel('motor', 'somatosensory');
           ghost = { on: true, tilt: 0.16, wide: false, mood: 'bad' };
-          await at('somatosensory', 'Eight checks run on every change. One fails, and its own output goes straight back to the implementer.', 'bad', 2.4);
+          await at('somatosensory', 'The checks run on every change. One fails, and its own output goes straight back to the implementer.', 'bad', 2.4);
           await travel('somatosensory', 'motor');
           await travel('motor', 'somatosensory');
           ghost = { on: true, tilt: 0, wide: false, mood: 'good' };
-          await at('somatosensory', '8 of 8 passed on the second attempt.', 'good', 1.3);
+          await at('somatosensory', 'Every check passed on the second attempt.', 'good', 1.3);
           ghost.on = false;
         },
         async cingulate() {
@@ -1975,7 +1976,7 @@
           await at('brainstem', 'A change is merged.', '', 0.8);
           await down('#a8c7ff');
           await place('#a8c7ff', false);
-          bubble(['plan  ok', 'change  ok', '8 checks  ok', 'review  ok', 'merged'], 'tower');
+          bubble(['plan  ok', 'change  ok', 'checks  ok', 'review  ok', 'merged'], 'tower');
           await at('insula', 'The agent’s sense of its own state. Every cycle leaves a trace a human can read: each stop, each check, and why it ended.', '', 2.8);
         },
         async broca() {
@@ -2100,7 +2101,7 @@
         await rain(15, true);
         await sleep(0.8);
         level('From the git history', TOTAL + ' changes merged to main.', 'Every block is one change the loop merged on its own between 17 September and 10 November 2026. Columns are days. Click a block to replay that run from the event log.');
-        say(null, TOTAL + ' merges on 39 days, and 354 times it stopped and asked rather than guess.', 'good');
+        say(null, TOTAL + ' merges on 39 days, and ' + STOPS + ' recorded runs that stopped and asked rather than guess.', 'good');
         setBusy(false);
         exploreConsole(true);
       }
@@ -2190,6 +2191,7 @@
       const span = (s) => (s < 90 ? s + ' seconds' : Math.round(s / 60) + ' minutes');
       const many = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
       const big = (n) => Number(n).toLocaleString('en');
+      const STOPS = big(STATS.stops || 0), RUNS = big(STATS.cycles || 0);
       const WORKER = { claude: 'Claude', local: 'a local model', codex: 'Codex' };
       const BAD = '#ff5d73';
       // Chosen for a first visit: a check fails and the second attempt merges; the same check fails three times and it stops.
@@ -2223,7 +2225,7 @@
         resetProps();
         sky.hide = false;
         logEl.innerHTML = '';
-        level('Complete', 'This is the loop agent I built.', 'Eighteen parts, each doing the job its part of a brain does. Every run it made is in the event log, and any of them can be replayed here.');
+        level('Complete', 'This is the loop agent I built.', 'Eighteen parts, each doing the job its part of a brain does. ' + RUNS + ' of its runs are in the event log, and any of them can be replayed here.');
         explore();
         if (sky.on) {
           camWide(1.2);
@@ -2401,7 +2403,7 @@
             hippocampus: 'Recalled a lesson ' + big(STATS.recalled) + ' times and wrote ' + big(STATS.written) + ' new ones.',
             brainstem: big(STATS.merged) + ' recorded merges, ' + Math.round((STATS.firstTry / STATS.merged) * 100) + '% on the first attempt. Median ' + span(STATS.medianMergeSeconds) + ' from start to main.',
             reflex: big(STATS.stops) + ' recorded runs ended by stopping and asking a human.',
-            thalamus: 'Main moved under a finished change ' + STATS.refreshed + ' times. It rebuilt and rechecked every one.',
+            thalamus: 'Carried finished changes forward ' + STATS.refreshed + ' times when main had moved, and rechecked every time.',
             hypothalamus: STATS.quotaWaits + ' runs paused at a provider limit and picked up later.',
           }
         : {};
@@ -3058,6 +3060,7 @@
       document.getElementById('sheet-close').addEventListener('click', () => openSheet(''));
       addEventListener('keydown', (e) => e.key === 'Escape' && openSheet(''));
       for (const el of document.querySelectorAll('[data-total]')) el.textContent = TOTAL;
+      for (const el of document.querySelectorAll('[data-stops]')) el.textContent = STOPS;
       for (const el of document.querySelectorAll('[data-used]')) {
         for (const key of el.dataset.used.split(' ')) {
           const card = document.getElementById('p-' + key), b = document.createElement('button');

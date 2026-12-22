@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>A third of my agent’s time was rework. I did not add more agents.</title>
+    <title>One evening, a third of my agent’s time was rework. I did not add more agents.</title>
     <meta name="description" content="Where the time went in a session of an autonomous coding agent, the three options I weighed, and what happened after I chose to carry finished work forward." />
     <link rel="stylesheet" href="../page.css" />
   </head>
@@ -17,7 +17,7 @@
       </nav>
 
       <article>
-        <h1>A third of my agent’s time was rework. I did not add more agents.</h1>
+        <h1>One evening, a third of my agent’s time was rework. I did not add more agents.</h1>
         <p class="lede">
           The obvious way to make an autonomous coding agent faster is to run more of them. I measured a session first, and the measurement
           pointed somewhere else.
@@ -35,13 +35,13 @@
 
         <h2>Where the time went</h2>
         <p>
-          On 9 and 10 October I measured fifteen runs in a row from the agent’s own logs: ten merges in 258 minutes. Then I sorted the
-          minutes by what they were spent on.
+          On the evening of 9 October I measured fifteen runs in a row from the agent’s own logs: ten merges in 258 minutes, 213 of them
+          spent running. Then I sorted the running time by what it was spent on.
         </p>
         <div class="scroll">
           <table>
             <thead>
-              <tr><th>Spent on</th><th class="n">Share of the session</th></tr>
+              <tr><th>Spent on</th><th class="n">Share of the running time</th></tr>
             </thead>
             <tbody>
               <tr class="pick"><td>Redoing work that had already passed review</td><td class="n">32%</td></tr>
@@ -77,14 +77,19 @@
 
         <h2>A month later</h2>
         <dl class="figures">
-          <div><dt>96</dt><dd>finished changes carried forward instead of redone</dd></div>
-          <div><dt>96 of 96</dt><dd>kept their review, because the patch was unchanged</dd></div>
+          <div><dt>96</dt><dd>times a finished change was carried forward instead of redone</dd></div>
+          <div><dt>96 of 96</dt><dd>kept the review, because the patch was unchanged</dd></div>
           <div><dt>90 of 91</dt><dd>runs with a carried-forward change went on to merge</dd></div>
         </dl>
         <p class="source">From the agent’s event log, 10 October to 10 November 2026.</p>
         <p>
-          Every one of the 96 had an identical patch, which matches what the first four showed: when my work and the agent’s work collide in
-          time, they almost never collide in content.
+          The session I had measured was a bad one. Over all 131 recorded runs before the change, starting over took 10% of the running
+          time. Over the 1,171 runs after it, starting over took 1%: <code>main</code> moved under a finished change 100 times, and four
+          runs had to begin again.
+        </p>
+        <p>
+          Five changes were carried forward twice. The patch was identical all 96 times, which matches what the first four showed: when my
+          work and the agent’s work collide in time, they almost never collide in content.
         </p>
 
         <h2>What I took from it</h2>
@@ -94,14 +99,13 @@
           smaller change: no new agents, no looser rule, one new path through code that already existed.
         </p>
         <p class="source">
-          Decision records: <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0126-loop-speed-without-more-agents.md">0126, speed by wasting less</a> and
-          <a href="https://github.com/taejin5314/claude-codex-loop-engineering/blob/main/docs/decisions/0025-atomic-verified-merge-push.md">0025, the merge rule</a>.
+          Decision records 0126, speed by wasting less, and 0025, the merge rule, are in the agent’s private repository.
         </p>
       </article>
 
       <p class="next">
         <a href="../agent.html?open=decision">Replay a run where this happens</a> ·
-        Next: <a href="measuring-the-reviewer.html">I measured my agent’s code reviewer before I trusted it</a>
+        Next: <a href="measuring-the-reviewer.html">I measured my agent’s code reviewer instead of trusting its pass rate</a>
       </p>
     </main>
   </body>
