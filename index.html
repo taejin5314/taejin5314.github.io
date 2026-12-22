@@ -264,7 +264,7 @@
       </figure>
 
       <h2 id="practice">How I engineer agents</h2>
-      <p class="about">Seven things a team asks of anyone who ships agents, each with what I built and a number from the event log.</p>
+      <p class="about">Seven things a team asks of anyone who ships agents, each with what I built and a number I measured.</p>
       <div class="entry practice" style="--c: #ff7fb8">
         <div class="when">Evals</div>
         <div>
@@ -277,7 +277,7 @@
         <div class="when">Verification</div>
         <div>
           <h3>Nothing merges on the model’s word.</h3>
-          <p>Seven checks run on every attempt, then a different model reviews the diff. The checks failed 360 attempts before a reviewer saw them, and 392 of 1,436 reviews sent the change back.</p>
+          <p>Format, lint, types and tests have to pass before a different model reviews the diff. The checks failed 360 attempts before a reviewer saw them, and 392 of 1,436 reviews sent the change back.</p>
           <p class="tags"><a href="agent.html?at=explore">The checks and the reviewer, in the brain</a></p>
         </div>
       </div>
@@ -321,7 +321,7 @@
       </div>
 
       <h2 id="case">Case study</h2>
-      <h3 class="case-title">A third of the agent’s time was rework. I did not add more agents.</h3>
+      <h3 class="case-title">One evening, a third of the agent’s time was rework. I did not add more agents.</h3>
       <p>
         When <code>main</code> moved during a run, a finished, reviewed change had to start over. I measured one evening first: 4 of 15
         runs, and 32% of the time the agent spent running.
@@ -376,7 +376,7 @@
         <div>
           <h3><a href="agent.html" style="--c: #ffd98a">Creator Assist</a></h3>
           <p>
-            Loop engineering. An orchestrator that picks an approved task, has an agent write it, runs seven checks, sends the diff to an
+            Loop engineering. An orchestrator that picks an approved task, has an agent write it, runs the checks, sends the diff to an
             independent verifier, fixes what comes back and merges. It works on its own repository: 1,005 small changes merged, two files
             each at the median. In 286 of its 1,302 recorded runs it stopped and asked a person.
           </p>
@@ -428,7 +428,7 @@
       <div class="entry">
         <div class="when">Nov 2026</div>
         <div>
-          <h3><a href="writing/keeping-finished-work.html">A third of my agent’s time was rework. I did not add more agents.</a></h3>
+          <h3><a href="writing/keeping-finished-work.html">One evening, a third of my agent’s time was rework. I did not add more agents.</a></h3>
           <p>Where the time went in a working session, the three options I weighed, and what 96 carried-forward changes looked like a month later.</p>
         </div>
       </div>
