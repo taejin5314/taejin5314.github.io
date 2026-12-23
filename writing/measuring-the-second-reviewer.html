@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My agent’s second reviewer finds what the first one keeps missing</title>
+    <meta name="description" content="A second reviewer from another vendor against the first one run again, on 120 changes that my coding agent made on its own: what each of them adds, and what the comparison cannot show." />
+    <link rel="stylesheet" href="../page.css" />
+    <style>
+      /* This page only: a bar beside each number of a table. */
+      .bars td.b {
+        width: 38%;
+        vertical-align: middle;
+      }
+      .bars td.b i {
+        display: block;
+        height: 0.6rem;
+        min-width: 2px;
+        border-radius: 0 4px 4px 0;
+        background: var(--faint);
+      }
+      .bars .lit td.b i {
+        background: var(--hot);
+      }
+      .split th,
+      .split td {
+        width: 23%;
+      }
+      .split th:first-child,
+      .split td:first-child {
+        width: 54%;
+      }
+      .split th {
+        vertical-align: bottom;
+      }
+      .split th.n,
+      .split td.n {
+        padding-left: 1.2rem;
+      }
+      .split th.n {
+        white-space: normal;
+      }
+      .split .lit td {
+        color: var(--ink);
+        font-weight: 680;
+      }
+      @media print {
+        .bars td.b i {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="site">
+        <a class="me" href="../index.html">Taejin Jung</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../resume.html">Résumé</a>
+      </nav>
+
+      <article>
+        <h1>My agent’s second reviewer finds what the first one keeps missing</h1>
+        <p class="lede">
+          In November I gave my coding agent a second reviewer. The test behind it was too small to show whether the first reviewer, asked
+          twice, would do as well. This is the larger test.
+        </p>
+        <p class="dated">23 December 2026 · Taejin Jung</p>
+
+        <h2>The question</h2>
+        <p>
+          My agent writes changes to its own repository and merges them with nobody watching. A review decides what lands. The first reviewer is
+          an AI model that did not write the change. The second is a model from another vendor. It reads a change once, when the change first
+          comes to the review.
+        </p>
+        <p>
+          I added it after <a href="measuring-the-reviewer.html">a test on twelve changes with 26 known defects</a>. The review had found 11 of them in
+          up to three rounds. Its first round and the second reviewer together found 15. But with a second look by the first reviewer’s model
+          instead, it was 13 in one try and 18 in another. If any second look adds as much, the second reviewer is not needed.
+        </p>
+
+        <h2>The setup</h2>
+        <ul>
+          <li>
+            <strong>120 real changes</strong>, picked at random from the 444 that both reviewers had read while the agent was running,
+            neither seeing the other’s answer.
+          </li>
+          <li>
+            <strong>The first reviewer, twice more</strong> on each of them. Both times it had the same model and the same prompt, and less to read
+            than in its earlier review.
+          </li>
+          <li>
+            <strong>Two AI judges.</strong> They got the findings of all four reviews mixed together: the two from when the agent was running,
+            and the two new ones. They checked each finding against the code, rated how serious it was, and said which findings name the same
+            defect. A third judge settled what they disagreed on.
+          </li>
+          <li>
+            <strong>A rule</strong>, set after a first try. The second reviewer adds more only if the 95% range of its lead stays above zero.
+          </li>
+        </ul>
+
+        <h2>The result</h2>
+        <p>
+          A new defect here is a real one that the first look had not named. Each of the first reviewer’s two new reviews took the first look in
+          turn, and the numbers are averages.
+        </p>
+        <div class="scroll">
+          <table class="bars">
+            <thead>
+              <tr><th>After one review, a second look named a new defect</th><th></th><th class="n">Changes</th></tr>
+            </thead>
+            <tbody>
+              <tr class="lit"><td>The second reviewer</td><td class="b"><i style="width: 100.0%"></i></td><td class="n">21%</td></tr>
+              <tr><td>The first reviewer again</td><td class="b"><i style="width: 54.0%"></i></td><td class="n">11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The range of the lead is 2.5 to 17.1 points, so it passes the rule, but not by much. One judge took more of the small findings as real,
+          and by that judge alone the range is −1.2 to 15.0, which includes zero.
+        </p>
+        <p>
+          The answer is clearer for the defects that matter more. Counting only those the judges rated medium or high, the second reviewer named a
+          new one in 10.0% of the changes and the first reviewer in 2.5%. The range is 2.9 to 12.5 points, and it stays above zero for each judge alone.
+        </p>
+
+        <h2>Different defects</h2>
+        <p>
+          The second reviewer does not name more real defects. It named 59, and the two new runs of the first reviewer named 64 and 67. But those
+          two runs mostly agree with each other: 51 defects were in both. The second reviewer shares only 30 with each of them, and 20 of its 59
+          were in none of the first reviewer’s three reviews. The reverse holds too: those three reviews named 60 that the second reviewer did not.
+        </p>
+        <p>
+          It also rates them higher. It marked all 59 high or medium, while the judges rated only 35 that way. The first reviewer marked 31 and
+          38 of its own high or medium.
+        </p>
+
+        <h2>What it does to the agent’s work</h2>
+        <p>
+          Normally a change goes back to the agent when the first reviewer marks a finding high, or when the second one marks it high or medium.
+          In 103 of the 120 changes the first reviewer had marked nothing high. The first row shows what the second reviewer did with them. The
+          other two show what simpler setups would have done.
+        </p>
+        <div class="scroll">
+          <table class="split">
+            <thead>
+              <tr><th>On these 103 changes</th><th class="n">Sent back</th><th class="n">For a real defect</th></tr>
+            </thead>
+            <tbody>
+              <tr class="lit"><td>The second reviewer</td><td class="n">39</td><td class="n">34</td></tr>
+              <tr><td>The first reviewer again, and its medium findings count too</td><td class="n">28 and 33</td><td class="n">18 and 22</td></tr>
+              <tr><td>No second look, and the first one’s medium findings count too</td><td class="n">42</td><td class="n">18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Of these three, the second reviewer sent back the most changes for a real defect, and the fewest without one. It stays first when only
+          defects that the judges rated medium or high count: 17 changes, against 7 and 10, and 7. Asked again under its normal rule, the
+          first reviewer would have sent back only 2 and 6, all for a real defect. That speaks for keeping the second one.
+        </p>
+
+        <h2>What it does not show</h2>
+        <p>
+          I cannot say that the vendor is the reason. The second reviewer also has its own prompt and tools. Its prompt holds the task, the change
+          and the results of the checks, and it opens any other file itself. The first reviewer gets the changed files in full in its prompt,
+          and can open others.
+        </p>
+        <p>
+          In the November test both models had the prompt that the second reviewer uses, and there the other vendor’s model did no better than the
+          first reviewer’s. So the prompt may be the reason. The next test would be the first reviewer’s model with the second reviewer’s prompt
+          and tools, on these 120 changes.
+        </p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            I approved the study. An AI agent planned it, ran it and drafted this article, and AI models did the judging.
+          </li>
+          <li>
+            The judges were models of the first reviewer’s vendor. They were not told who had written a finding, but the second reviewer’s
+            short titles give it away.
+          </li>
+          <li>
+            This was the second try. In the first one, the first look was the first reviewer’s earlier review, which had more to read than its repeat.
+            That was unfair to the repeat. So the rule was set, the first reviewer was run a second time, and all findings were judged again.
+          </li>
+          <li>
+            The agent’s reports name the first reviewer’s model, but not its exact version. The new reviews used the version found in the logs of
+            the last day.
+          </li>
+          <li>
+            Some numbers were counted after the other results were known: the 20 defects that only the second reviewer named, the 60 the
+            other way round, the middle row of the table of the 103 changes, and the numbers below that table.
+          </li>
+          <li>
+            The second reviewer did not always answer. In 78 of 522 reviews, most of them on three days, it gave no answer, and the
+            change went on without it.
+          </li>
+        </ul>
+      </article>
+
+      <p class="next">
+        <a href="../agent.html">Watch the agent run</a> ·
+        Also: <a href="what-stopped-my-agent.html">My coding agent got stuck on 132 tasks. Most of the time, its code was not the problem.</a>
+      </p>
+    </main>
+  </body>
+</html>
