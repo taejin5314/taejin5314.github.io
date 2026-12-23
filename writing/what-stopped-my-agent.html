@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My coding agent got stuck on 132 tasks. Most of the time, its code was not the problem.</title>
+    <meta name="description" content="Two months of an autonomous coding agent’s own records: 1,679 runs, when it called a person, why it got stuck, what changed in November, and what its review let through." />
+    <link rel="stylesheet" href="../page.css" />
+    <style>
+      /* This page only: a bar beside each number of a table. */
+      .bars td.b {
+        width: 38%;
+        vertical-align: middle;
+      }
+      .bars td.b i {
+        display: block;
+        height: 0.6rem;
+        min-width: 2px;
+        border-radius: 0 4px 4px 0;
+        background: var(--faint);
+      }
+      .bars .lit td.b i {
+        background: var(--hot);
+      }
+      .bars th[scope='rowgroup'] {
+        padding-top: 1rem;
+        color: var(--ink);
+        font-size: 0.95rem;
+        font-weight: 680;
+      }
+      .split th,
+      .split td {
+        width: 22%;
+      }
+      .split th:first-child,
+      .split td:first-child {
+        width: 34%;
+      }
+      .split th {
+        vertical-align: bottom;
+      }
+      .split th.n {
+        padding-left: 0.6rem;
+        white-space: normal;
+      }
+      .split .lit td {
+        color: var(--ink);
+        font-weight: 680;
+      }
+      .bars tr.sum td {
+        padding-top: 1rem;
+        color: var(--ink);
+        font-weight: 680;
+      }
+      @media print {
+        .bars td.b i {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="site">
+        <a class="me" href="../index.html">Taejin Jung</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#writing">Writing</a>
+        <a href="../resume.html">Résumé</a>
+      </nav>
+
+      <article>
+        <h1>My coding agent got stuck on 132 tasks. Most of the time, its code was not the problem.</h1>
+        <p class="lede">
+          For two months my agent wrote, checked, reviewed and merged changes to its own repository with nobody watching. I had another AI
+          agent go back over its records, to see when it called me, why it got stuck, and what its review let through.
+        </p>
+        <p class="dated">23 December 2026 · Taejin Jung</p>
+
+        <h2>The record</h2>
+        <dl class="figures">
+          <div><dt>1,679</dt><dd>runs in two months</dd></div>
+          <div><dt>1,226</dt><dd>merged by the agent itself</dd></div>
+          <div><dt>343</dt><dd>stopped and called me</dd></div>
+        </dl>
+        <p class="source">
+          From the agent’s reports and event log, 20 September to 24 November 2026, the last day it ran. The other 110 runs found no task
+          they could start, hit a usage limit, had to start over or were cut off.
+        </p>
+        <p>
+          Each run took one small task. A planner, which is an AI model in the same system, wrote more than four fifths of the tasks. The
+          others came from sessions where I worked with an AI agent.
+        </p>
+        <p>
+          A task named the files the agent could change and, for most tasks, how many lines. A gate refused a change that went past that. From
+          5 November it let the lines run 15% over. Then came the checks, such as the tests, and then a review by a different model. When one of
+          them said no, the agent got the reason and tried again in the same run, up to three or four times. If a check failed the same way
+          twice, the run ended.
+        </p>
+        <p>Of 1,338 tasks, 1,123 merged on their first run, 314 of them after more than one attempt.</p>
+
+        <h2>What it called me for</h2>
+        <div class="scroll">
+          <table class="bars">
+            <thead>
+              <tr><th>Reason</th><th></th><th class="n">Runs</th></tr>
+            </thead>
+            <tbody>
+              <tr class="lit"><td>It could not get the task through</td><td class="b"><i style="width: 100.0%"></i></td><td class="n">218</td></tr>
+              <tr><td>A rule said a person decides</td><td class="b"><i style="width: 36.7%"></i></td><td class="n">80</td></tr>
+              <tr><td>The checks were already failing on the main branch</td><td class="b"><i style="width: 19.3%"></i></td><td class="n">42</td></tr>
+              <tr><td>Something went wrong at the merge itself</td><td class="b"><i style="width: 1.4%"></i></td><td class="n">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Some of these stops may not be needed. Two rules caused most of the 80. Some files, mostly the pages of the agent’s dashboard, may
+          be merged only by a person: 53 changes waited for that, and 52 were merged exactly as the agent had written them. The other
+          rule stops code that might touch credentials, reach the network or start a program: 15 of its 20 stops were false alarms. Of
+          the 42 stops for a failing main branch, 26 were a test that fails now and then.
+        </p>
+        <p>
+          The largest group needs the closest look. In 218 runs the agent used up its attempts or failed a check the same way twice. They
+          came from 132 of the 1,338 tasks, and I call those tasks stuck.
+        </p>
+
+        <h2>Why it got stuck</h2>
+        <p>
+          Every stuck task was read twice, by separate AI sessions. One was told to suspect the task first, the other to suspect the agent. A
+          third decided where they disagreed. Then a model from another vendor read all 132 again.
+        </p>
+        <div class="scroll">
+          <table class="bars">
+            <thead>
+              <tr><th>Why the task got stuck</th><th></th><th class="n">Tasks</th></tr>
+            </thead>
+            <tbody class="lit">
+              <tr class="sum"><td colspan="2">The task was at fault</td><td class="n">83</td></tr>
+              <tr><td>Its line limit was too small</td><td class="b"><i style="width: 100.0%"></i></td><td class="n">33</td></tr>
+              <tr><td>It could not be done as written</td><td class="b"><i style="width: 81.8%"></i></td><td class="n">27</td></tr>
+              <tr><td>Its list of files was wrong</td><td class="b"><i style="width: 69.7%"></i></td><td class="n">23</td></tr>
+            </tbody>
+            <tbody>
+              <tr class="sum"><td colspan="2">The task was fine</td><td class="n">49</td></tr>
+              <tr><td>Mistakes in the agent’s code</td><td class="b"><i style="width: 100.0%"></i></td><td class="n">33</td></tr>
+              <tr><td>The system around the agent, or its machine</td><td class="b"><i style="width: 33.3%"></i></td><td class="n">11</td></tr>
+              <tr><td>The reviewer raised something new each time</td><td class="b"><i style="width: 15.2%"></i></td><td class="n">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">
+          The first two readers agreed on whether the task was at fault in 113 of the 132. One found the task at fault in 92 and the code in
+          28; the other, 73 and 36; the other vendor’s model, 77 and 33.
+        </p>
+        <p>The agent’s own code was the cause in 33 of the 132 tasks, and no reader put it above 36.</p>
+        <p>
+          The line limit can be argued either way. I count it as part of the task, because whoever writes the task sets it. But in 25 of the
+          33, at least one attempt was over the limit by 15% or less, and you could say the gate was too strict. Count those against the
+          gate, and the task is at fault in 58 of the 132, fewer than half.
+        </p>
+        <p>
+          What happened later fits the table, though the readers could see it when they judged. Of the 83 tasks at fault, 57 merged later,
+          56 of them only after the task had been changed. Of the other 49, 33 merged later, 28 of them with the task as it was.
+        </p>
+        <p>
+          The planner’s tasks got stuck less often than the ones from my sessions, 8% against 17%, though mine may have been harder.
+        </p>
+        <p>One example of each fault in a task:</p>
+        <ul>
+          <li>
+            <strong>Too small.</strong> A task allowed 280 changed lines. The first version had 249, and swallowed an error. The next
+            two, with the fix, had 332 and 297. It merged later with 346 lines, after the limit went up to 400.
+          </li>
+          <li>
+            <strong>Impossible.</strong> A task asked for a file and its test to be deleted. The model that writes the code cannot delete a
+            file. It cut them down instead, and the gate refused that, because it also blocks taking exported code or tests away. You could
+            blame the system for this one, too.
+          </li>
+          <li>
+            <strong>A missing file.</strong> A task changed how a score is added up. A test that was not on its list still expected the old
+            score, and the run ended after failing on it twice. With that file on the list, the next run merged on its first attempt.
+          </li>
+        </ul>
+
+        <h2>What changed in November</h2>
+        <p>Far fewer tasks got stuck.</p>
+        <div class="scroll">
+          <table class="split">
+            <thead>
+              <tr><th>When the task first ran</th><th class="n">Tasks</th><th class="n">First version failed at the gate or a check</th><th class="n">Got stuck</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Until 5 November</td><td class="n">944</td><td class="n">19%</td><td class="n">11%</td></tr>
+              <tr><td>5 to 12 November</td><td class="n">162</td><td class="n">27%</td><td class="n">15%</td></tr>
+              <tr class="lit"><td>After 12 November</td><td class="n">232</td><td class="n">12%</td><td class="n">2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          On 5 November I let a change run 15% over its line limit. Until then 32 of the 467 tasks with a limit of their own had got stuck on it.
+          After that 1 of 393 did. But the share that got stuck did not fall: it was 11% before and 15% after, which may be chance. A
+          larger share had a wrong list of files, nearly always with a test missing.
+        </p>
+        <p>On 12 November three more changes went in, and smaller ones followed:</p>
+        <ul>
+          <li>The planner was told to list every file that a change needs, tests included.</li>
+          <li>A second AI session, with the same model, began to read the planner’s plans before they were used.</li>
+          <li>A change that failed the gate or a quick check went back to the same session for repair, before the attempt counted.</li>
+        </ul>
+        <p>
+          Since then 5 of 232 tasks got stuck, 4 of them on the system or its machine. The repair step probably helped: it fixed 25 of the 28
+          first versions that failed. In the week before, 23 of the 43 tasks whose first version failed got stuck.
+        </p>
+        <p>
+          Fewer first versions failed at all, too. Better plans may be the reason, or different work: 172 of the 232 tasks built new projects
+          inside the same repository. In its older parts 2 of 60 got stuck, against 17 of 145 in the week before, which may be chance. The
+          model settings were the same in the last two periods.
+        </p>
+
+        <h2>What the review let through</h2>
+        <p>
+          In a regular maintenance pass, an AI model reread merged code and had to prove each defect with a failing test. It confirmed 100 different
+          defects, 23 of them from changes the agent had written on its own. The others came from other work, mostly my sessions with an agent.
+        </p>
+        <p>
+          Of the agent’s merges, 688 had all their TypeScript and JavaScript files, tests aside, reread later. 18 of them, 2.6%, had brought in
+          22 of the 23 defects. The real share is higher if the rereading missed something.
+        </p>
+        <p>
+          An AI model later rated all 23 as low or medium. The review had named 4 of them and judged them too minor to stop the merge. It had
+          not named the others. A second reviewer, which I added in November, had read only 46 of the 688.
+          <a href="measuring-the-second-reviewer.html">What it finds is in another post.</a>
+        </p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>This is one repository, one person and one agent, and the defects are only the ones somebody found.</li>
+          <li>
+            The planner wrote 478 of the tasks for a single run. If it asked for the same work again later, that counts as a new task.
+          </li>
+          <li>
+            I approved the study. An AI agent planned it, ran it and drafted this article, and AI models did the reading. A separate agent
+            counted the runs, stops and tasks again and got the same numbers.
+          </li>
+          <li>
+            The table of causes is a second try. In the first, the readers got only summaries of the reviews, and both were told to choose the
+            task when either answer fit. They found it at fault in 94 and 93.
+          </li>
+          <li>
+            Most of the method was written down before the reading. The count of 58, the later merges, the split by who wrote the task and the
+            periods in November came after.
+          </li>
+        </ul>
+      </article>
+
+      <p class="next">
+        <a href="../agent.html">Watch the agent run</a> ·
+        Also: <a href="measuring-the-second-reviewer.html">My agent’s second reviewer finds what the first one keeps missing</a>
+      </p>
+    </main>
+  </body>
+</html>

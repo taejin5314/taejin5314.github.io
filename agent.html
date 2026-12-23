@@ -2305,7 +2305,7 @@
               else await stop(t, 'cingulate', 'The reviewer will not decide this one. It asks for a human.', 'bad');
             } else if (e[1] === 'f') {
               if (e[3] === 'boundary') {
-                await stop(t, 'parietal', 'Touched ' + many(e[6] || 1, 'file') + ' outside the task’s allowed paths. Rejected before any check ran.', 'bad');
+                await stop(t, 'parietal', 'The gate refused this attempt and noted ' + many(e[6] || 1, 'problem') + '. A problem is, for example, a file outside the task or too many changed lines. No check ran.', 'bad');
               } else if (e[3] === 'checks') {
                 await stop(t, 'parietal', many(e[5], 'file') + ' touched, all inside the task’s allowed paths.', '');
                 ghost = { on: true, tilt: 0, wide: true, mood: 'bad' };
@@ -2397,7 +2397,7 @@
       const PROOF = STATS.cycles
         ? {
             motor: big(STATS.attempts) + ' attempts written across ' + big(STATS.cycles) + ' recorded runs.',
-            parietal: 'Rejected ' + big(STATS.boundaryCaught) + ' attempts that touched files outside their task.',
+            parietal: 'Rejected ' + big(STATS.boundaryCaught) + ' attempts at the gate, most of them for too many changed lines.',
             somatosensory: 'Failed ' + big(STATS.checksCaught) + ' attempts before a reviewer ever saw them.',
             cingulate: big(STATS.reviews) + ' reviews: ' + big(STATS.reviews - STATS.sentBack - STATS.humanReview) + ' passed, ' + big(STATS.sentBack) + ' sent back, ' + STATS.humanReview + ' handed to a human.',
             hippocampus: 'Recalled a lesson ' + big(STATS.recalled) + ' times and wrote ' + big(STATS.written) + ' new ones.',

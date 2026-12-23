@@ -269,8 +269,8 @@
         <div class="when">Evals</div>
         <div>
           <h3>I measured the reviewer instead of trusting its pass rate.</h3>
-          <p>Twelve real changes with 26 known defects. The loop as it was found 11, adding a second, independent reviewer found 15, and the same reviewer run twice differed by 19 points. I rebuilt the experiment as a command with a fixed answer key that the agent cannot edit.</p>
-          <p class="tags"><a href="writing/measuring-the-reviewer.html">The write-up</a></p>
+          <p>Twelve real changes with 26 known defects. The loop as it was found 11, adding a second, independent reviewer found 15, and the same reviewer run twice differed by 19 points. I rebuilt the experiment as a command with a fixed answer key that the agent cannot edit. Later, on 120 changes from the live loop, a second look named a new real defect in 21% when the second reviewer took it, and in 11% when the first one looked again.</p>
+          <p class="tags"><a href="writing/measuring-the-reviewer.html">The write-up</a> · <a href="writing/measuring-the-second-reviewer.html">The later measurement</a></p>
         </div>
       </div>
       <div class="entry practice" style="--c: #ffb37a">
@@ -285,7 +285,7 @@
         <div class="when">Guardrails</div>
         <div>
           <h3>Each task has a boundary, and the agent cannot widen it.</h3>
-          <p>A task names the files it may touch. 315 attempts that reached outside were rejected. Changes that add network calls or read credentials stop for a person, a change to a protected file is refused, and a kill switch stops the loop when the same failure keeps coming back.</p>
+          <p>A task names the files it may touch and how many lines it may change. The gate rejected 315 attempts: 243 for going over the line limit, and 72 for other reasons, such as a file the task did not list or a test taken away. Changes that add network calls or read credentials stop for a person, a change to a protected file is refused, and a kill switch stops the loop when the same failure keeps coming back.</p>
           <p class="tags"><a href="agent.html?at=explore">The boundary and the kill switch</a></p>
         </div>
       </div>
@@ -418,6 +418,20 @@
       </div>
 
       <h2 id="writing">Writing</h2>
+      <div class="entry">
+        <div class="when">Dec 2026</div>
+        <div>
+          <h3><a href="writing/what-stopped-my-agent.html">My coding agent got stuck on 132 tasks. Most of the time, its code was not the problem.</a></h3>
+          <p>Two months of the agent’s own records: when it called me, why it got stuck, what changed in November, and what its review let through.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Dec 2026</div>
+        <div>
+          <h3><a href="writing/measuring-the-second-reviewer.html">My agent’s second reviewer finds what the first one keeps missing</a></h3>
+          <p>The first reviewer run again, against a second one from another vendor, on 120 changes from the live loop. 20 of the second one’s 59 real defects were in none of the first one’s three reviews.</p>
+        </div>
+      </div>
       <div class="entry">
         <div class="when">Nov 2026</div>
         <div>
